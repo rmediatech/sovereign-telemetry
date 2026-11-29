@@ -1,0 +1,20 @@
+name: Sovereign Telemetry CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  crucible:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+      - name: Run 3D Reality Crucible & Unit Tests
+        run: cargo test --verbose
+      - name: Build Static Musl Release Binary
+        run: cargo build --release --target x86_64-unknown-linux-musl
