@@ -1,0 +1,26 @@
+[package]
+name = "sovereign-telemetry"
+version = "0.1.0"
+edition = "2021"
+authors = ["RMediaTech LLC <support@rmediatech.com>"]
+description = "Unified OJP Sovereign Telemetry Engine: Raw NDJSON + SQLite WAL + Storyline Correlation + CLI Analytics"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "sovereign_telemetry"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "sovereign-telemetry"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rusqlite = { version = "0.32", features = ["bundled"] }
+parking_lot = "0.12"
+thiserror = "1.0"
+
+[dev-dependencies]
+tempfile = "3.10"
